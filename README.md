@@ -2,7 +2,6 @@
 Hilbert curve generator plugin for KiCad
 
 The plugin aims to make PCB heaters easier and faster to develop.
-At this point it is able to make only square shaped patterns.
 Code is based on: https://www.youtube.com/watch?v=dSK-MW-zuAc
 
 It draws the pattern on F.Cu (optionally with rounded corners and assigned to a net),
@@ -40,6 +39,3 @@ If the plugin fails, the error is written to `HilbertGen.log` in the system temp
 
 # License
 MIT, see [LICENSE](LICENSE).
-
-# todo
-Add pattern edge fillets
