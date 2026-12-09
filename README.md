@@ -18,9 +18,6 @@ On first use KiCad creates a Python environment for it and installs `kicad-pytho
 and `wxPython`, so the toolbar button can take a minute to appear.
 
 # Installation
-**Plugin and Content Manager (recommended):** in KiCad open *Plugin and Content Manager*,
-search for "Hilbert Curve Generator" and install it.
-
 **From a zip:** download `HilbertGen-x.y.z.zip` from the GitHub releases page, then in the
 Plugin and Content Manager click *Install from File...* and select the zip.
 
