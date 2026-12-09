@@ -1,0 +1,22 @@
+{
+  "$schema": "https://go.kicad.org/api/schemas/v1",
+  "identifier": "com.github.sqrtmo.hilbertgen",
+  "name": "Hilbert Curve Generator",
+  "description": "Generates square Hilbert-curve track patterns for PCB heaters",
+  "runtime": {
+    "type": "python",
+    "min_version": "3.9"
+  },
+  "actions": [
+    {
+      "identifier": "generate",
+      "name": "Hilbert Curve Generator",
+      "description": "Generate a Hilbert-curve heater track pattern",
+      "show-button": true,
+      "scopes": ["pcb"],
+      "entrypoint": "hilbert_gen.py",
+      "icons-light": ["icons/icon-24.png"],
+      "icons-dark": ["icons/icon-24.png"]
+    }
+  ]
+}

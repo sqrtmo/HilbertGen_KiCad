@@ -1,0 +1,27 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v2",
+  "name": "Hilbert Curve Generator",
+  "description": "Generates square Hilbert-curve track patterns for PCB heaters",
+  "description_full": "Action plugin for the PCB editor that draws a square Hilbert-curve track pattern on F.Cu, optionally with rounded corners and assigned to a net. It calculates the trace length, resistance, current and power for the given copper weight, temperature and voltage, and warns when the gap between runs is below the IPC-2221 clearance.",
+  "identifier": "com.github.sqrtmo.hilbertgen",
+  "type": "plugin",
+  "author": {
+    "name": "sqrtmo",
+    "contact": {
+      "github": "https://github.com/sqrtmo"
+    }
+  },
+  "license": "MIT",
+  "resources": {
+    "Github": "https://github.com/sqrtmo/HilbertGen_KiCad"
+  },
+  "tags": ["pcb", "heater", "hilbert", "tracks", "generator"],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "status": "testing",
+      "kicad_version": "10.0",
+      "runtime": "ipc"
+    }
+  ]
+}

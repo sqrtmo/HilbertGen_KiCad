@@ -1,10 +1,7 @@
 import math
 import wx
-import pcbnew
 
-from . import hilbert
-
-# https://kicad.mmccoo.com/2017/02/15/adding-gui-elements-in-pcbnew/
+import hilbert
 
 def msg( label, msg ):
     msg = wx.MessageDialog(None, msg, label, wx.OK | wx.ICON_WARNING)
@@ -13,15 +10,11 @@ def msg( label, msg ):
 
 class SimpleGui(wx.Dialog):
     def __init__(self, parent, board):
-        wx.Dialog.__init__(self, parent, title="hilbert gen test", size = (220, 400))
+        wx.Dialog.__init__(self, parent, title="Hilbert Curve Generator", size = (220, 400))
         self.panel = wx.Panel(self)
 
-        # msg("Info", pcbnew.GetWizardsBackTrace() )
-
         self.board = board
-        self.pattern = hilbert.hilbert(self.board)
-
-        # msg("Info", str(self.board) )
+        self.pattern = hilbert.Hilbert(self.board)
 
         # inputs menu
         self.ord_label = wx.StaticText(self.panel, label = "order", pos=(10 , 10))
@@ -71,15 +64,12 @@ class SimpleGui(wx.Dialog):
         self.square_size_textbox.Bind( wx.EVT_KILL_FOCUS, self.clamp_corner )
         self.clamp_corner( None )
 
-        # drop down
-        net = self.board.GetNetsByName()
-        self.netList = []
-        for n in net.items():
-            self.netList.append(str(n[0]))
+        # net drop down ("" = no net)
+        self.netList = sorted(self.pattern.nets.keys())
 
-        self.netList_label = wx.StaticText(self.panel, label = "net name", pos=(10 , 150))        
-        self.netsList = wx.ComboBox( self.panel, pos=(120, 150), size = (75, 25), choices=self.netList )
-        self.netsList.Bind( wx.EVT_COMBOBOX, self.OnCombo ) 
+        self.netList_label = wx.StaticText(self.panel, label = "net name", pos=(10 , 150))
+        self.netsList = wx.ComboBox( self.panel, pos=(120, 150), size = (75, 25), choices=self.netList, style=wx.CB_READONLY )
+        self.netsList.Bind( wx.EVT_COMBOBOX, self.OnCombo )
 
 
         # buttons
@@ -88,17 +78,6 @@ class SimpleGui(wx.Dialog):
 
         self.calc_button.Bind( wx.EVT_BUTTON, self.calculate )
         self.gen_button.Bind( wx.EVT_BUTTON, self.gener )
-
-        # todo add functionality to assign net to the pattern
-        # self.net = NETINFO_ITEM(self.board, "net_name") # https://forum.kicad.info/t/creating-a-net-in-python/2261/16
-
-        # binds
-        # self.ord_textbox.Bind( wx.EVT_TEXT, self.calculate )
-        # self.width_textbox.Bind( wx.EVT_TEXT, self.calculate )
-        # self.t_amb_textbox.Bind( wx.EVT_TEXT, self.calculate )
-        # self.square_size_textbox.Bind( wx.EVT_TEXT, self.calculate )
-        # self.track_thickness_textbox.Bind( wx.EVT_TEXT, self.calculate )
-        # self.working_voltage_textbox.Bind( wx.EVT_TEXT, self.calculate )
 
         self.result = wx.StaticText(self.panel, label = self.pattern.info(), pos=(10, 180))        
 
@@ -163,8 +142,8 @@ class SimpleGui(wx.Dialog):
 
 
     def OnCombo( self, event ):
-        # msg( "comb", str( self.netList.index(self.netsList.GetValue()) ) )
-        self.pattern.netIndex           = int( self.netList.index(self.netsList.GetValue()) )   # get index of selected net
+        name = self.netsList.GetValue()
+        self.pattern.net = self.pattern.nets.get( name ) if name else None   # "" = unconnected
 
 
     def calculate( self, event ):
@@ -180,7 +159,6 @@ class SimpleGui(wx.Dialog):
             msg("Wrong value", "Please enter numbers only (order must be a whole number).\n" + str(e))
             return False
 
-        # msg("Info", self.pattern.info() )
         self.pattern.order              = self._clamp( self.pattern.order             , 1   , 8    )
         self.pattern.trace_width        = self._clamp( self.pattern.trace_width       , 0.01, 10   )
         self.pattern.trace_thickness_oz = self._clamp( self.pattern.trace_thickness_oz, 0.25, 4    )
@@ -199,8 +177,9 @@ class SimpleGui(wx.Dialog):
     def gener( self, event ):
         if not self.calculate( None ):   # make sure the current field values are used
             return
-        self.pattern.gen()
-        self.pattern.putLabel()
+        try:
+            self.pattern.generate()
+        except Exception as e:
+            msg("Error", "Could not add the pattern to the board:\n" + str(e))
+            return
         self.EndModal( wx.ID_OK )
-        # self.OnQuit(None)
-        # self.Destroy()
