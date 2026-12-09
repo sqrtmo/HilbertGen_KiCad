@@ -42,5 +42,6 @@ class patternGen(pcbnew.ActionPlugin):
 
         # gui.msg("Info", str(b) )
 
-        # pcbnew.Refresh()
-patternGen().register()
+        if b == wx.ID_OK:
+            pcbnew.Refresh()
+        sg.Destroy()

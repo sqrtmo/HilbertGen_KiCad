@@ -16,6 +16,6 @@ except Exception as e:
     plugin_dir = os.path.dirname(os.path.realpath(__file__))
     log_file = os.path.join(plugin_dir, 'patternGen.log')
     with open(log_file, 'w') as f:
-        f.write(repr(e))
-    from .no_wxpython import NoWxpython as patternGen
-    patternGen().register()
+        import traceback
+        f.write(traceback.format_exc())
+    raise
